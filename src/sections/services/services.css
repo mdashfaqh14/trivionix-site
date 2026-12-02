@@ -1,0 +1,26 @@
+.services__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+
+.svc { padding: 30px 28px 28px; overflow: hidden; }
+.svc::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(320px circle at var(--px, 50%) var(--py, 50%), rgba(var(--glow), 0.12), transparent 65%);
+}
+.svc:hover::before { opacity: 1; }
+.svc:hover { transform: translateY(-4px); }
+
+.svc__num { position: absolute; top: 26px; right: 28px; font-family: var(--serif); font-size: 15px; color: var(--muted); }
+.svc__icon {
+  width: 50px; height: 50px; display: grid; place-items: center; border-radius: 14px;
+  border: 1px solid rgba(var(--glow), 0.25); background: rgba(var(--glow), 0.07); color: var(--mint);
+  transition: box-shadow 0.4s, transform 0.5s var(--ease);
+}
+.svc__icon svg { width: 24px; height: 24px; }
+.svc:hover .svc__icon { box-shadow: 0 0 26px -4px rgba(var(--glow), 0.7); transform: rotate(-6deg); }
+
+.svc h3 { margin-top: 26px; font-family: var(--serif); font-weight: 400; font-size: 25px; letter-spacing: -0.01em; }
+.svc p { margin-top: 10px; color: var(--soft); font-size: 15px; }
+.svc__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; list-style: none; }
+.svc__tags li { padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+
+@media (max-width: 980px) { .services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .services__grid { grid-template-columns: 1fr; } }

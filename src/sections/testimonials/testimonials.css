@@ -1,0 +1,15 @@
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.quote { padding: 30px 28px; display: flex; flex-direction: column; gap: 22px; }
+.quote:hover { transform: translateY(-4px); }
+.quote__stars { color: var(--mint); letter-spacing: 3px; font-size: 14px; text-shadow: 0 0 10px rgba(var(--glow), 0.7); }
+.quote blockquote { flex: 1; font-family: var(--serif); font-size: clamp(19px, 1.55vw, 22px); line-height: 1.45; color: #e9e9ec; }
+.quote figcaption { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+.quote__avatar {
+  width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 50%;
+  font-size: 14px; font-weight: 500; color: #03130d; background: var(--grad);
+}
+img.quote__avatar { object-fit: cover; }
+.quote figcaption strong { display: block; font-weight: 500; font-size: 15px; }
+.quote figcaption small { color: var(--muted); font-size: 13.5px; }
+
+@media (max-width: 960px) { .quotes { grid-template-columns: 1fr; max-width: 640px; } }

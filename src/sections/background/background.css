@@ -1,0 +1,58 @@
+.site-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--bg);
+  overflow: hidden;
+}
+.site-bg__scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+/* the Unicorn scene runs inside this iframe; background.ts sizes and scales it to cover the screen */
+.site-bg__frame {
+  position: absolute;
+  left: 0;
+  top: 0;
+  border: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.site-bg.is-ready .site-bg__scene { opacity: 1; }
+
+/* CSS fallback with the same feel (vertical light beam + glowing floor).
+   Visible while the Unicorn Studio scene loads, and if it can't load at all. */
+.site-bg__fallback { position: absolute; inset: 0; transition: opacity 1.2s ease; }
+.site-bg.is-ready .site-bg__fallback { opacity: 0; }
+.site-bg__fallback .beam {
+  position: absolute; left: 50%; top: -10%; width: 14vw; min-width: 120px; height: 105%; translate: -50% 0;
+  background:
+    linear-gradient(90deg, transparent 0, rgba(79, 180, 255, 0.07) 30%, rgba(150, 215, 255, 0.55) 49%, rgba(220, 240, 255, 0.85) 50%, rgba(150, 215, 255, 0.55) 51%, rgba(79, 180, 255, 0.07) 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 12%, #000 80%, transparent 100%);
+  filter: blur(6px);
+  animation: bg-beam 6s ease-in-out infinite;
+}
+.site-bg__fallback .floor {
+  position: absolute; left: 50%; bottom: 6%; width: 70vw; height: 16vh; translate: -50% 0;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(120, 200, 230, 0.32), rgba(var(--glow), 0.08) 45%, transparent 75%);
+  filter: blur(10px);
+}
+@keyframes bg-beam { 50% { opacity: 0.75; } }
+
+/* keeps text readable on top of the animation and blends it into the dark footer */
+.site-bg__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(6, 6, 7, 0.55) 100%),
+    linear-gradient(180deg, rgba(6, 6, 7, 0.1) 0%, rgba(6, 6, 7, 0.35) 60%, rgba(6, 6, 7, 0.6) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) { .site-bg__fallback .beam { animation: none; } }
+
+/* background.enabled = false in site.config.ts → plain colour, no fallback beam */
+.site-bg.is-off .site-bg__fallback { display: none; }
